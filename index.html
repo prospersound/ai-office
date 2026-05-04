@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prosper Sound — AI Office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-mark">PS</div>
+    <div class="brand-text">
+      <div class="brand-title">Prosper Sound</div>
+      <div class="brand-sub">AI Office · Sala Consultiva</div>
+    </div>
+  </div>
+  <div class="topbar-spacer"></div>
+  <div class="topbar-meta">
+    <div class="meta-pill">
+      <span class="dot live"></span>
+      <span>5 Agentes Ativos</span>
+    </div>
+    <div class="meta-clock" id="clock">--:--</div>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ═════════ ÁREA DO ESCRITÓRIO ═════════ -->
+  <section id="stage">
+    <div id="stage-inner">
+      <img id="floor" src="office-floor.png" alt="Prosper Sound AI Office" draggable="false" />
+      <div id="agents-layer"></div>
+      <div id="rooms-layer"></div>
+      <div id="hover-tip"></div>
+    </div>
+    <div id="stage-hint">
+      <span class="hint-icon">↕</span>
+      Clique nos agentes para ver detalhes · Use o painel à direita para iniciar a Daily
+    </div>
+  </section>
+
+  <!-- ═════════ PAINEL LATERAL ═════════ -->
+  <aside id="sidebar">
+
+    <div class="side-header">
+      <div class="side-title">Central de Agentes</div>
+      <div class="side-sub">Sala Consultiva de IA</div>
+    </div>
+
+    <button id="btn-standup" class="btn-primary">
+      <span class="btn-icon">▶</span>
+      <span>Iniciar Daily Standup</span>
+    </button>
+
+    <div class="side-section">
+      <div class="section-label">Equipe</div>
+      <div id="agents-list"></div>
+    </div>
+
+    <div class="side-section flex-grow">
+      <div class="section-label">
+        <span>Standup Feed</span>
+        <button id="btn-clear-feed" class="link-btn">limpar</button>
+      </div>
+      <div id="standup-feed">
+        <div class="feed-msg system">
+          <div class="feed-msg-head">
+            <span class="feed-author">Sistema</span>
+            <span class="feed-time">agora</span>
+          </div>
+          <div class="feed-text">Pronto para iniciar a Daily. Clique no botão acima para ouvir o reporte de cada agente.</div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+</main>
+
+<!-- ═════════ MODAL AGENTE ═════════ -->
+<div id="agent-modal" class="modal-overlay">
+  <div class="modal-box" id="modal-content"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="office.js"></script>
+</body>
+</html>
